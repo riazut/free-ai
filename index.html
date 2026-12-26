@@ -581,6 +581,7 @@
           <h3 id="rewardTitle">Unlocked — thank you!</h3>
           <p id="rewardText"></p>
 
+          <div class="reward-block" id="rewardMusePrime" hidden><a class="btn btn-black" href="https://github.com/shihabx01/museprime" target="_blank" rel="noopener">Get MusePrime Free <span class="arrow">→</span></a><div class="url">github.com/shihabx01/museprime</div></div>
           <!-- reward for the explainer-video post only -->
           <div class="reward-block" id="rewardExplainer" hidden>
             <figure class="styles-figure">
@@ -682,6 +683,7 @@
   var reward=null; /* 'free-ai' (old post) or 'explainer' (new post) */
   var OLD_POST_ID='2135451793601786312';
   var EXPLAINER_POST_ID='2136174539474399664';
+  var MUSEPRIME_POST_ID='2136873331047710912';
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function progress(){
@@ -748,6 +750,7 @@
     /* each reward is locked to its exact post ID only */
     if(tweetId===OLD_POST_ID){ reward='free-ai'; }
     else if(tweetId===EXPLAINER_POST_ID){ reward='explainer'; }
+    else if(tweetId===MUSEPRIME_POST_ID){ reward='museprime'; }
     else{
       showError('This post link won\u2019t unlock anything. Paste the exact @riaz_btc post link you came from — each reward is locked to its own post only.');
       postLink.focus(); return;
@@ -801,9 +804,10 @@
     /* reveal ONLY this post's reward */
     var isExplainer=(reward==='explainer');
     document.getElementById('rewardExplainer').hidden=!isExplainer;
-    document.getElementById('rewardFreeAI').hidden=isExplainer;
+    document.getElementById('rewardFreeAI').hidden=isExplainer||reward==='museprime';
+    document.getElementById('rewardMusePrime').hidden=reward!=='museprime';
     document.getElementById('rewardTitle').textContent=
-      isExplainer?'Explainer Video unlocked!':'Unlocked — thank you!';
+      reward==='museprime'?'MusePrime unlocked!':isExplainer?'Explainer Video unlocked!':'Unlocked — thank you!';
     document.getElementById('rewardText').innerHTML=isExplainer
       ?'Your <b>Explainer Video</b> repo is ready — <b>132 styles, $0, unlimited</b>.'
       :'Here\u2019s your free AI website — <b>There\u2019s An AI For That</b>. Find an AI tool for any task.';
